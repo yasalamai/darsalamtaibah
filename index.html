@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dar Salam Taibah · Booking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #f9fafb;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+    .app { width: 100%; max-width: 520px; }
+    .card {
+      background: #020617;
+      border-radius: 18px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 18px 40px rgba(15,23,42,0.9);
+      border: 1px solid #1f2937;
+    }
+    h1 { font-size: 1.4rem; margin: 0 0 4px; }
+    .subtitle { font-size: 0.9rem; color: #9ca3af; margin-bottom: 12px; }
+    .pill-row { margin-bottom: 14px; }
+    .pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #10b98133;
+      color: #a7f3d0;
+      margin-right: 4px;
+      margin-bottom: 5px;
+    }
+    .section-title { font-size: 0.95rem; font-weight: 600; margin: 12px 0 6px; }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      margin-bottom: 3px;
+      color: #e5e7eb;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #4b5563;
+      background: #020617;
+      color: #f9fafb;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 1px #22c55e55;
+    }
+    .row { display: flex; gap: 8px; }
+    .row > div { flex: 1; }
+    .helper { font-size: 0.7rem; color: #9ca3af; margin-top: 2px; }
+    .btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #f9fafb;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .btn:active { transform: translateY(1px); opacity: 0.96; }
+    .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+    .status-msg { font-size: 0.8rem; margin-top: 8px; min-height: 16px; }
+    .status-ok { color: #6ee7b7; }
+    .status-err { color: #fca5a5; }
+    .availability {
+      margin-top: 18px;
+      border-radius: 14px;
+      border: 1px solid #1f2937;
+      padding: 10px;
+      background: radial-gradient(circle at top left, #022c22, #020617);
+    }
+    .availability-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+    .availability-header h2 { font-size: 0.95rem; margin: 0; }
+    .legend { font-size: 0.7rem; color: #9ca3af; }
+    .legend span { margin-left: 8px; }
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      margin-right: 3px;
+    }
+    .dot-available { background: #22c55e; }
+    .dot-full { background: #ef4444; }
+    .avail-list {
+      max-height: 260px;
+      overflow-y: auto;
+      margin-top: 4px;
+      padding-right: 4px;
+    }
+    .avail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px dashed #1f2937;
+      font-size: 0.8rem;
+    }
+    .avail-row:last-child { border-bottom: none; }
+    .avail-date { color: #e5e7eb; }
+    .avail-status { display: flex; gap: 8px; font-size: 0.75rem; }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+    }
+    .badge-available { border-color: #15803d; color: #bbf7d0; }
+    .badge-full { border-color: #b91c1c; color: #fecaca; }
+    .footer { margin-top: 8px; font-size: 0.7rem; color: #6b7280; text-align: center; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="card">
+    <h1>Dar Salam Taibah · Booking</h1>
+    <div class="subtitle">
+      650m ke Gate 315 Bab Al Salam · New Unit · Low Density · Parking disediakan
+    </div>
+
+    <div class="pill-row">
+      <span class="pill">Madinah</span>
+      <span class="pill">Iqamah & Tourist Visa</span>
+      <span class="pill">Harian · Mingguan · Bulanan</span>
+    </div>
+
+    <div class="section-title">Buat Tempahan</div>
+
+    <div>
+      <label for="name">Nama penuh</label>
+      <input id="name" type="text" placeholder="Contoh: Ahmed bin Ali" />
+    </div>
+
+    <div style="margin-top: 8px;">
+      <label for="phone">WhatsApp</label>
+      <input id="phone" type="tel" placeholder="Contoh: 9665XXXXXXXX" />
+      <div class="helper">Masukkan nombor dengan kod negara, tanpa simbol +</div>
+    </div>
+
+    <div style="margin-top: 8px;">
+      <label for="visa">Jenis Visa</label>
+      <select id="visa">
+        <option value="">Pilih jenis visa</option>
+        <option value="Iqamah">Iqamah</option>
+        <option value="Tourist Visa">Tourist Visa</option>
+      </select>
+    </div>
+
+    <div class="row" style="margin-top: 8px;">
+      <div>
+        <label for="checkin">Check-in</label>
+        <input id="checkin" type="date" />
+      </div>
+      <div>
+        <label for="checkout">Check-out</label>
+        <input id="checkout" type="date" />
+      </div>
+    </div>
+
+    <div class="row" style="margin-top: 8px;">
+      <div>
+        <label for="roomType">Jenis bilik</label>
+        <select id="roomType">
+          <option value="">Pilih bilik</option>
+          <option value="Double">Double</option>
+          <option value="Triple">Triple</option>
+        </select>
+      </div>
+      <div>
+        <label for="guests">Jumlah tetamu</label>
+        <input id="guests" type="number" min="1" placeholder="2" />
+      </div>
+    </div>
+
+    <button class="btn" id="submitBtn">
+      <span>Hantar Tempahan</span> <span>✨</span>
+    </button>
+    <div id="status" class="status-msg"></div>
+
+    <div class="availability" id="availabilityBox">
+      <div class="availability-header">
+        <h2>Availability hingga Syawal</h2>
+        <div class="legend">
+          <span><span class="legend-dot dot-available"></span> Available</span>
+          <span><span class="legend-dot dot-full"></span> Full</span>
+        </div>
+      </div>
+      <div class="avail-list" id="availList"></div>
+    </div>
+
+    <div class="footer">
+      Sistem dalaman Dar Salam Taibah · Data disimpan di Google Sheets
+    </div>
+  </div>
+</div>
+
+<script>
+  // ====== CONFIG – TUKAR INI ======
+  const API_URL = "https://docs.google.com/spreadsheets/d/1tihF7whrorOt3SkipUFGnB4lVAq7KGWE6R6z66CFBhs/edit?usp=sharing
+  const ADMIN_WA = "966542718257"; // nombor WhatsApp admin tanpa simbol +
+
+  // ====== TARIKH HELPER ======
+  function toISO(date) {
+    const d = new Date(date);
+    if (isNaN(d)) return null;
+    return d.toISOString().split("T")[0];
+  }
+
+  function formatDisplay(dateStr) {
+    const d = new Date(dateStr);
+    if (isNaN(d)) return dateStr;
+    const opts = { day: "2-digit", month: "short", year: "numeric" };
+    return d.toLocaleDateString("en-GB", opts);
+  }
+
+  function addDays(base, days) {
+    const d = new Date(base);
+    d.setDate(d.getDate() + days);
+    return d;
+  }
+
+  function getDatesBetween(startStr, endStr) {
+    const dates = [];
+    const start = new Date(startStr);
+    const end = new Date(endStr);
+    for (let d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
+      dates.push(toISO(d));
+    }
+    return dates;
+  }
+
+  // ====== STATE ======
+  let bookings = [];
+  let availability = {}; // { "2025-12-01": { Double: true/false, Triple: true/false } }
+
+  // ====== LOAD BOOKINGS ======
+  async function loadBookings() {
+    const availList = document.getElementById("availList");
+    availList.innerHTML = "Loading availability...";
+
+    try {
+      const res = await fetch(API_URL + "?action=listBookings");
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Error");
+
+      bookings = data.bookings || [];
+      buildAvailability();
+      renderAvailability();
+    } catch (err) {
+      availList.innerHTML = "<span style='color:#fca5a5;font-size:0.8rem;'>Gagal load data daripada Google Sheet.</span>";
+      console.error(err);
+    }
+  }
+
+  function buildAvailability() {
+    availability = {};
+
+    bookings.forEach(b => {
+      const dates = getDatesBetween(b.checkIn, b.checkOut);
+      dates.forEach(d => {
+        if (!availability[d]) {
+          availability[d] = { Double: false, Triple: false };
+        }
+        if (b.roomType === "Double") {
+          availability[d].Double = true;
+        } else if (b.roomType === "Triple") {
+          availability[d].Triple = true;
+        }
+      });
+    });
+  }
+
+  function renderAvailability() {
+    const availList = document.getElementById("availList");
+    availList.innerHTML = "";
+
+    const start = new Date(); // hari ini
+    const end = new Date("2026-05-31"); // adjust kalau nak lanjut lagi lepas Syawal
+
+    for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+      const iso = toISO(d);
+      const disp = formatDisplay(iso);
+      const info = availability[iso] || { Double: false, Triple: false };
+
+      const row = document.createElement("div");
+      row.className = "avail-row";
+
+      const dateEl = document.createElement("div");
+      dateEl.className = "avail-date";
+      dateEl.textContent = disp;
+
+      const statusEl = document.createElement("div");
+      statusEl.className = "avail-status";
+
+      const doubleBadge = document.createElement("span");
+      doubleBadge.className = "badge " + (info.Double ? "badge-full" : "badge-available");
+      doubleBadge.textContent = "D: " + (info.Double ? "Full" : "Avail");
+
+      const tripleBadge = document.createElement("span");
+      tripleBadge.className = "badge " + (info.Triple ? "badge-full" : "badge-available");
+      tripleBadge.textContent = "T: " + (info.Triple ? "Full" : "Avail");
+
+      statusEl.appendChild(doubleBadge);
+      statusEl.appendChild(tripleBadge);
+
+      row.appendChild(dateEl);
+      row.appendChild(statusEl);
+
+      availList.appendChild(row);
+    }
+  }
+
+  function showStatus(msg, ok = true) {
+    const el = document.getElementById("status");
+    el.textContent = msg || "";
+    el.className = "status-msg " + (ok ? "status-ok" : "status-err");
+  }
+
+  function canBook(roomType, checkIn, checkOut) {
+    const dates = getDatesBetween(checkIn, checkOut);
+    for (const d of dates) {
+      const info = availability[d];
+      if (!info) continue;
+      if (roomType === "Double" && info.Double) {
+        return { ok: false, conflictDate: d };
+      }
+      if (roomType === "Triple" && info.Triple) {
+        return { ok: false, conflictDate: d };
+      }
+    }
+    return { ok: true };
+  }
+
+  async function submitBooking() {
+    const btn = document.getElementById("submitBtn");
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const visa = document.getElementById("visa").value;
+    const checkin = document.getElementById("checkin").value;
+    const checkout = document.getElementById("checkout").value;
+    const roomType = document.getElementById("roomType").value;
+    const guests = document.getElementById("guests").value.trim();
+
+    if (!name || !phone || !visa || !checkin || !checkout || !roomType || !guests) {
+      showStatus("Sila lengkapkan semua maklumat.", false);
+      return;
+    }
+
+    const ciISO = toISO(checkin);
+    const coISO = toISO(checkout);
+    if (!ciISO || !coISO || new Date(coISO) <= new Date(ciISO)) {
+      showStatus("Tarikh tidak sah.", false);
+      return;
+    }
+
+    const chk = canBook(roomType, ciISO, coISO);
+    if (!chk.ok) {
+      showStatus("Tarikh " + formatDisplay(chk.conflictDate) + " untuk " + roomType + " sudah FULL.", false);
+      return;
+    }
+
+    btn.disabled = true;
+    showStatus("Menghantar tempahan...", true);
+
+    try {
+      const body = new URLSearchParams({
+        action: "createBooking",
+        name,
+        whatsapp: phone,
+        visa,
+        roomType,
+        checkIn: ciISO,
+        checkOut: coISO,
+        guests: guests
+      });
+
+      const res = await fetch(API_URL, {
+        method: "POST",
+        body
+      });
+
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Error create");
+
+      const waText = [
+        "Assalamualaikum, saya telah isi borang tempahan di *Dar Salam Taibah*:",
+        "",
+        "*Maklumat Tetamu*",
+        "Nama: " + name,
+        "WhatsApp: " + phone,
+        "Visa: " + visa,
+        "",
+        "*Maklumat Tempahan*",
+        "Tarikh: " + formatDisplay(ciISO) + " hingga " + formatDisplay(coISO),
+        "Bilik: " + roomType,
+        "Tetamu: " + guests,
+        "",
+        "Mohon sahkan availability & hantarkan jumlah / link bayaran. Terima kasih."
+      ].join("\n");
+
+      const waUrl = "https://wa.me/" + ADMIN_WA + "?text=" + encodeURIComponent(waText);
+      window.open(waUrl, "_blank");
+
+      showStatus("Tempahan disimpan. WhatsApp admin dibuka untuk confirm & payment.", true);
+
+      document.getElementById("name").value = "";
+      document.getElementById("phone").value = "";
+      document.getElementById("visa").value = "";
+      document.getElementById("checkin").value = "";
+      document.getElementById("checkout").value = "";
+      document.getElementById("roomType").value = "";
+      document.getElementById("guests").value = "";
+
+      await loadBookings();
+    } catch (err) {
+      console.error(err);
+      showStatus("Gagal simpan tempahan. Biasanya API_URL / Apps Script tak betul.", false);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  document.getElementById("submitBtn").addEventListener("click", submitBooking);
+
+  loadBookings();
+</script>
+</body>
+</html>
